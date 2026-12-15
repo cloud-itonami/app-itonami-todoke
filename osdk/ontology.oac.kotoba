@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-todoke
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.todokelastmiledelivery.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-todoke")
+  (:iri-base "https://itonami.cloud/ns/todoke-last-mile-delivery#")
+
+  (class :todoke-last-mile-delivery/DeliveryJob
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/jobId)
+    (:required [:todoke-last-mile-delivery/jobId :todoke-last-mile-delivery/payloadClass :todoke-last-mile-delivery/curbOrigin :todoke-last-mile-delivery/doorDestination :todoke-last-mile-delivery/recipientConsent])
+    (:invariant "A DeliveryJob must have recipientConsent=true before any LastMileRoute can be activated.")
+    (:meaning "Governs the state transitions of a delivery job from creation through completion."))
+
+  (class :todoke-last-mile-delivery/LastMileRoute
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/routeId)
+    (:required [:todoke-last-mile-delivery/routeId :todoke-last-mile-delivery/sequenceOrder :todoke-last-mile-delivery/estimatedDurationMinutes :todoke-last-mile-delivery/waypointCount :todoke-last-mile-delivery/isActive :todoke-last-mile-delivery/jobId :todoke-last-mile-delivery/actorId])
+    (:invariant "A HandoffProof cannot transition to verified state unless recipientVerified=true and signatureHash is non-empty.")
+    (:meaning "Encodes the state machine for handoff proof validation and cryptographic verification."))
+
+  (class :todoke-last-mile-delivery/HandoffProof
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/proofId)
+    (:required [:todoke-last-mile-delivery/proofId :todoke-last-mile-delivery/signatureHash :todoke-last-mile-delivery/recipientVerified :todoke-last-mile-delivery/proofTimestamp :todoke-last-mile-delivery/stateMachineState :todoke-last-mile-delivery/routeId])
+    (:invariant "For any two LastMileRoutes linked to the same DeliveryJob, sequenceOrder values must be unique and strictly increasing.")
+    (:meaning "Ensures route segments are correctly ordered and non-overlapping within a delivery job."))
+
+  (class :todoke-last-mile-delivery/SafetyAlert
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/alertId)
+    (:required [:todoke-last-mile-delivery/alertId :todoke-last-mile-delivery/severityLevel :todoke-last-mile-delivery/alertMessage :todoke-last-mile-delivery/isResolved :todoke-last-mile-delivery/raisedAt :todoke-last-mile-delivery/jobId])
+    (:invariant "A SafetyAlert with severityLevel=critical must be resolved within 30 minutes or trigger mission abort.")
+    (:meaning "Defines escalation rules for safety alerts based on severity and resolution status."))
+
+  (class :todoke-last-mile-delivery/MissionCompleteRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/recordId)
+    (:required [:todoke-last-mile-delivery/recordId :todoke-last-mile-delivery/outcomeStatus :todoke-last-mile-delivery/totalDistanceMeters :todoke-last-mile-delivery/completedAt :todoke-last-mile-delivery/telemetrySummary :todoke-last-mile-delivery/jobId])
+    (:invariant "A FleetActor must have isOperational=true and maxSpeedKph within the last-mile speed envelope (≤30 km/h) to operate routes.")
+    (:meaning "Determines whether a fleet actor is eligible to operate a last-mile route."))
+
+  (class :todoke-last-mile-delivery/FleetActor
+    (:extends [:kotoba/Resource])
+    (:implements [:todoke-last-mile-delivery/DomainGovernedArtifact])
+    (:primary-key :todoke-last-mile-delivery/actorId)
+    (:required [:todoke-last-mile-delivery/actorId :todoke-last-mile-delivery/actorDid :todoke-last-mile-delivery/maxSpeedKph :todoke-last-mile-delivery/isOperational :todoke-last-mile-delivery/lastActiveAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An autonomous delivery actor registered in the fleet for last-mile operations."))
+
+  (relation :todoke-last-mile-delivery/jobAssignedRoute
+    (:from :todoke-last-mile-delivery/DeliveryJob)
+    (:to :todoke-last-mile-delivery/LastMileRoute)
+    (:foreign-key :todoke-last-mile-delivery/jobId))
+
+  (relation :todoke-last-mile-delivery/routeProducedProof
+    (:from :todoke-last-mile-delivery/LastMileRoute)
+    (:to :todoke-last-mile-delivery/HandoffProof)
+    (:foreign-key :todoke-last-mile-delivery/routeId))
+
+  (relation :todoke-last-mile-delivery/jobRaisedAlert
+    (:from :todoke-last-mile-delivery/DeliveryJob)
+    (:to :todoke-last-mile-delivery/SafetyAlert)
+    (:foreign-key :todoke-last-mile-delivery/jobId))
+
+  (relation :todoke-last-mile-delivery/jobCompletedRecord
+    (:from :todoke-last-mile-delivery/DeliveryJob)
+    (:to :todoke-last-mile-delivery/MissionCompleteRecord)
+    (:foreign-key :todoke-last-mile-delivery/jobId))
+
+  (relation :todoke-last-mile-delivery/actorOperatesRoute
+    (:from :todoke-last-mile-delivery/FleetActor)
+    (:to :todoke-last-mile-delivery/LastMileRoute)
+    (:foreign-key :todoke-last-mile-delivery/actorId))
+
+  (action :todoke-last-mile-delivery/create-delivery-job
+    (:target :todoke-last-mile-delivery/DeliveryJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new delivery job record with curb origin, door destination, and recipient consent."))
+
+  (action :todoke-last-mile-delivery/sequence-route
+    (:target :todoke-last-mile-delivery/LastMileRoute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a sequence order and activates a last-mile route for a delivery job."))
+
+  (action :todoke-last-mile-delivery/record-handoff-proof
+    (:target :todoke-last-mile-delivery/HandoffProof)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a cryptographic handoff proof confirming door delivery completion."))
+
+  (action :todoke-last-mile-delivery/raise-safety-alert
+    (:target :todoke-last-mile-delivery/SafetyAlert)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raises a safety alert during autonomous delivery operations."))
+
+  (action :todoke-last-mile-delivery/close-mission-record
+    (:target :todoke-last-mile-delivery/MissionCompleteRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a mission complete record with outcome status and telemetry summary."))
+
+  (action :todoke-last-mile-delivery/register-fleet-actor
+    (:target :todoke-last-mile-delivery/FleetActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new autonomous delivery actor into the fleet with operational parameters."))
+
+)
