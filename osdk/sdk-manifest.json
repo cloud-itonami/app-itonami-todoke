@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-todoke-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTodoke",
+  "ontologySha256": "2cee860dea2e660170cc59a15a248cf64c33166585a2aa4dde89d26efbe4b5bc",
+  "ontologyMetadataSha256": "3a41a1deb0971566f72427dfc96b52e36bb77ecbd2ed20fdfa88b87837520aad",
+  "sdkTreeSha256": "5b22bba8753224c73a3a7cded0ba6e789f80a2cc0bc720860e4883545da0691c",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c89335f63781c723552ca337758b703a0d38b8886d6e80f2472213da33dfafef"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "88aed8fe0dfea6a4642ff7f5100c77a93d93fe0f64859f3055c9db3472f9a074"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e9b41a7191e70b1fd529fb83a8d457a564d67e2b25900f41c97a698fc578d619"
+    },
+    {
+      "path": "sdk/ontology/actions/closeMissionRecord.ts",
+      "sha256": "167f9cc23fb6c878c56336e546b4bc57fba338150f761a8d79c6db94a0dfb0d5"
+    },
+    {
+      "path": "sdk/ontology/actions/createDeliveryJob.ts",
+      "sha256": "7aaed107a46cbcd30845e7f6542025479a1cab2a0f8747c19abaf44d4c233bf5"
+    },
+    {
+      "path": "sdk/ontology/actions/raiseSafetyAlert.ts",
+      "sha256": "51cb159058842e716d834a89d0c6b330f2e639b7e9fa33d7e974f6c7e5a03aca"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHandoffProof.ts",
+      "sha256": "c42be8088c445b201031a9e9aeb0837eb37de1196bf4e2ba02973029a0d025bb"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFleetActor.ts",
+      "sha256": "c89eb03579b1fa5aace0d8ee66c99e5e83163c1470fa572462357626bd36544b"
+    },
+    {
+      "path": "sdk/ontology/actions/sequenceRoute.ts",
+      "sha256": "98afb8fd17d506afc3d17ea65aebd455b2b81fc4290b4c88f621c43e13acc2a0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5f01b15916d38d205f934120bbfef527f2ef2ca818b650a554830170b66cac13"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "24d181ae14850dfaadd1d19d0b6b018124d76cc434c0616e5eaafbe33f1f0bef"
+    },
+    {
+      "path": "sdk/ontology/objects/DeliveryJob.ts",
+      "sha256": "beb250295515035611488a6847fe973a6f8c3ca142a3e2cc01a87a3169344607"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetActor.ts",
+      "sha256": "cbd69227484ddeab0c130ebe1fea620eeb68daa3d1f30df5c8d94e2ce654e00a"
+    },
+    {
+      "path": "sdk/ontology/objects/HandoffProof.ts",
+      "sha256": "e8472eca96bfad94ba562b583312a189b7828b294b82c0f1ade2a2cc19891775"
+    },
+    {
+      "path": "sdk/ontology/objects/LastMileRoute.ts",
+      "sha256": "3da3b05959178e74b0dda34fb6a88005a35f05700af8be33c2f7c6f88472f70b"
+    },
+    {
+      "path": "sdk/ontology/objects/MissionCompleteRecord.ts",
+      "sha256": "126957d36ecc6b4ba4afe465ff9cb3a089ff6933bebe871d96cbb935af683beb"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyAlert.ts",
+      "sha256": "50a524278aae2bef0aa3c11388c67baed0660141300aa404f33074feed6c1e12"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
