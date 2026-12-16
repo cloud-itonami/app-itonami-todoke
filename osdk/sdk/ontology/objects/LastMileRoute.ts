@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DeliveryJob } from './DeliveryJob.js';
 import type { HandoffProof } from './HandoffProof.js';
-import type { FleetActor } from './FleetActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,23 +18,24 @@ import type {
 
 export namespace LastMileRoute {
   export type PropertyKeys =
-    | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'estimatedDurationMinutes'
+    | 'entityId'
+    | 'estimatedDurationMin'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jobId'
-    | 'routeId'
-    | 'sequenceOrder'
+    | 'isEgressPermitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'routeStatus'
+    | 'sequencedAt'
+    | 'stopCount'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waypointCount';
+    | 'validationDigest';
 
   export interface Links {
-    readonly operatingActor: $SingleLinkAccessor<FleetActor>;
-    readonly originatingJob: $SingleLinkAccessor<DeliveryJob>;
+    readonly coveringJob: $SingleLinkAccessor<DeliveryJob>;
     readonly producedProofs: HandoffProof.ObjectSet;
   }
 
@@ -43,9 +43,9 @@ export namespace LastMileRoute {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,9 +61,15 @@ export namespace LastMileRoute {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMinutes'
+     *   display name: 'EntityId'
      */
-    readonly estimatedDurationMinutes: $PropType['double'] | undefined;
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EstimatedDurationMin'
+     */
+    readonly estimatedDurationMin: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -79,27 +85,39 @@ export namespace LastMileRoute {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEgressPermitted'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEgressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RouteStatus'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly routeStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SequencedAt'
+     */
+    readonly sequencedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StopCount'
+     */
+    readonly stopCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +130,6 @@ export namespace LastMileRoute {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaypointCount'
-     */
-    readonly waypointCount: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,16 +151,16 @@ export interface LastMileRoute extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'LastMileRoute';
-  primaryKeyApiName: 'routeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: LastMileRoute.ObjectSet;
     props: LastMileRoute.Props;
     linksType: LastMileRoute.Links;
     strictProps: LastMileRoute.StrictProps;
-    requiredProps: 'routeId';
+    requiredProps: 'entityId';
     apiName: 'LastMileRoute';
-    description: 'A sequenced route plan for a single delivery job covering curb-to-door traversal.';
+    description: 'A sequenced route plan for a delivery job covering the final one-mile leg from curb to door.';
     displayName: 'Last-Mile Route';
     icon: {
       type: 'blueprint';
@@ -157,26 +169,25 @@ export interface LastMileRoute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatingActor: $ObjectMetadata.Link<FleetActor, false>;
-      originatingJob: $ObjectMetadata.Link<DeliveryJob, false>;
+      coveringJob: $ObjectMetadata.Link<DeliveryJob, false>;
       producedProofs: $ObjectMetadata.Link<HandoffProof, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'routeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'CanonicalTargetId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,9 +203,15 @@ export interface LastMileRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMinutes'
+       *   display name: 'EntityId'
        */
-      estimatedDurationMinutes: $PropertyDef<'double', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EstimatedDurationMin'
+       */
+      estimatedDurationMin: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +227,39 @@ export interface LastMileRoute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEgressPermitted'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEgressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RouteStatus'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      routeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SequencedAt'
+       */
+      sequencedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StopCount'
+       */
+      stopCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,16 +272,10 @@ export interface LastMileRoute extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaypointCount'
-       */
-      waypointCount: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.LastMileRoute';
     status: 'ACTIVE';
-    titleProperty: 'routeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +285,7 @@ export const LastMileRoute = {
   type: 'object',
   apiName: 'LastMileRoute',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'routeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.LastMileRoute',

@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LastMileRoute } from './LastMileRoute.js';
+import type { DeliveryJob } from './DeliveryJob.js';
+import type { SafetyAlert } from './SafetyAlert.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +21,26 @@ import type {
 export namespace FleetActor {
   export type PropertyKeys =
     | 'actorDid'
-    | 'actorId'
+    | 'actorName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isOperational'
-    | 'lastActiveAt'
     | 'maxSpeedKph'
+    | 'ontologyVerificationState'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly operatedRoutes: LastMileRoute.ObjectSet;
+    readonly assignedJob: $SingleLinkAccessor<DeliveryJob>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly triggeredAlerts: SafetyAlert.ObjectSet;
   }
 
   export interface Props {
@@ -43,9 +53,15 @@ export namespace FleetActor {
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'ActorName'
      */
-    readonly actorId: $PropType['string'];
+    readonly actorName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,6 +74,12 @@ export namespace FleetActor {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,15 +101,27 @@ export namespace FleetActor {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
-     */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'MaxSpeedKph'
      */
     readonly maxSpeedKph: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationTimestamp'
+     */
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +155,16 @@ export interface FleetActor extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'FleetActor';
-  primaryKeyApiName: 'actorId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: FleetActor.ObjectSet;
     props: FleetActor.Props;
     linksType: FleetActor.Links;
     strictProps: FleetActor.StrictProps;
-    requiredProps: 'actorId';
+    requiredProps: 'entityId';
     apiName: 'FleetActor';
-    description: 'An autonomous delivery actor registered in the fleet for last-mile operations.';
+    description: 'An autonomous delivery actor registered in the todoke fleet, identified by a DID and operating under the no-gig governance model.';
     displayName: 'Fleet Actor';
     icon: {
       type: 'blueprint';
@@ -139,16 +173,19 @@ export interface FleetActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatedRoutes: $ObjectMetadata.Link<LastMileRoute, true>;
+      assignedJob: $ObjectMetadata.Link<DeliveryJob, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      triggeredAlerts: $ObjectMetadata.Link<SafetyAlert, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'actorId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -160,9 +197,15 @@ export interface FleetActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'ActorName'
        */
-      actorId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      actorName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +218,12 @@ export interface FleetActor extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +245,27 @@ export interface FleetActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
-       */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'MaxSpeedKph'
        */
       maxSpeedKph: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationTimestamp'
+       */
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +281,7 @@ export interface FleetActor extends $ObjectTypeDefinition {
     };
     rid: 'ri.FleetActor';
     status: 'ACTIVE';
-    titleProperty: 'actorId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +291,7 @@ export const FleetActor = {
   type: 'object',
   apiName: 'FleetActor',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'actorId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.FleetActor',

@@ -17,24 +17,32 @@ import type {
 
 export namespace HandoffProof {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'proofId'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'proofDigest'
     | 'proofTimestamp'
-    | 'recipientVerified'
-    | 'routeId'
-    | 'signatureHash'
-    | 'stateMachineState'
+    | 'recipientSignatureHash'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingRoute: $SingleLinkAccessor<LastMileRoute>;
+    readonly producingRoute: $SingleLinkAccessor<LastMileRoute>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +58,12 @@ export namespace HandoffProof {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -62,9 +76,21 @@ export namespace HandoffProof {
     /**
      *   property status: active
      *
-     *   display name: 'ProofId'
+     *   display name: 'IsVerified'
      */
-    readonly proofId: $PropType['string'];
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProofDigest'
+     */
+    readonly proofDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +100,15 @@ export namespace HandoffProof {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientVerified'
+     *   display name: 'RecipientSignatureHash'
      */
-    readonly recipientVerified: $PropType['boolean'] | undefined;
+    readonly recipientSignatureHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RouteId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly routeId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SignatureHash'
-     */
-    readonly signatureHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StateMachineState'
-     */
-    readonly stateMachineState: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface HandoffProof extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'HandoffProof';
-  primaryKeyApiName: 'proofId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: HandoffProof.ObjectSet;
     props: HandoffProof.Props;
     linksType: HandoffProof.Links;
     strictProps: HandoffProof.StrictProps;
-    requiredProps: 'proofId';
+    requiredProps: 'entityId';
     apiName: 'HandoffProof';
-    description: 'A cryptographic proof record confirming successful parcel handoff at the door.';
+    description: "A cryptographic proof of successful parcel handoff at the recipient's door, recorded by the handoff_proof cell.";
     displayName: 'Handoff Proof';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface HandoffProof extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingRoute: $ObjectMetadata.Link<LastMileRoute, false>;
+      producingRoute: $ObjectMetadata.Link<LastMileRoute, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proofId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +193,12 @@ export interface HandoffProof extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -185,9 +211,21 @@ export interface HandoffProof extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProofId'
+       *   display name: 'IsVerified'
        */
-      proofId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProofDigest'
+       */
+      proofDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +235,15 @@ export interface HandoffProof extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientVerified'
+       *   display name: 'RecipientSignatureHash'
        */
-      recipientVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      recipientSignatureHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RouteId'
+       *   display name: 'RepositoryAnchorId'
        */
-      routeId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SignatureHash'
-       */
-      signatureHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StateMachineState'
-       */
-      stateMachineState: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface HandoffProof extends $ObjectTypeDefinition {
     };
     rid: 'ri.HandoffProof';
     status: 'ACTIVE';
-    titleProperty: 'proofId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const HandoffProof = {
   type: 'object',
   apiName: 'HandoffProof',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proofId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.HandoffProof',

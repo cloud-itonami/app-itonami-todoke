@@ -14,9 +14,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   DeliveryJob,
   FleetActor,
+  RepositoryAnchor,
   HandoffProof,
   LastMileRoute,
   MissionCompleteRecord,
+  SekaiShushuDomain,
   SafetyAlert,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

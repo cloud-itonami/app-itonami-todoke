@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace sequenceRoute {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actorId: {
-      displayName: 'ActorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -29,11 +29,17 @@ export namespace sequenceRoute {
       nullable: false;
       type: 'boolean';
     };
-    estimatedDurationMinutes: {
-      displayName: 'EstimatedDurationMinutes';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    estimatedDurationMin: {
+      displayName: 'EstimatedDurationMin';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,26 +53,38 @@ export namespace sequenceRoute {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEgressPermitted: {
+      displayName: 'IsEgressPermitted';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    routeId: {
-      displayName: 'RouteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    routeStatus: {
+      displayName: 'RouteStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sequenceOrder: {
-      displayName: 'SequenceOrder';
+    sequencedAt: {
+      displayName: 'SequencedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    stopCount: {
+      displayName: 'StopCount';
       multiplicity: false;
       nullable: false;
       type: 'integer';
@@ -83,49 +101,47 @@ export namespace sequenceRoute {
       nullable: false;
       type: 'string';
     };
-    waypointCount: {
-      displayName: 'WaypointCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Assigns a sequence order and activates a last-mile route for a delivery job.
+   * Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.
    */
   export interface Params {
-    readonly actorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly estimatedDurationMinutes: ActionParam.PrimitiveType<'double'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly estimatedDurationMin: ActionParam.PrimitiveType<'integer'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEgressPermitted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly routeId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sequenceOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly routeStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly sequencedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly stopCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waypointCount: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assigns a sequence order and activates a last-mile route for a delivery job.
+     * Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sequenceRoute.Params,
@@ -140,30 +156,32 @@ export namespace sequenceRoute {
 }
 
 /**
- * Assigns a sequence order and activates a last-mile route for a delivery job.
+ * Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [actorId]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} estimatedDurationMinutes
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} estimatedDurationMin
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} routeId
- * @param {ActionParam.PrimitiveType<"integer">} sequenceOrder
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEgressPermitted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} routeStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} [sequencedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} stopCount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} waypointCount
  */
 export interface sequenceRoute extends ActionDefinition<sequenceRoute.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sequenceRoute';
-    description: 'Assigns a sequence order and activates a last-mile route for a delivery job.';
+    description: 'Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.';
     displayName: 'Sequence Route';
     modifiedEntities: {
       LastMileRoute: {

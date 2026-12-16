@@ -17,24 +17,38 @@ import type {
 
 export namespace MissionCompleteRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'charterGatePassed'
     | 'completedAt'
     | 'createdAt'
+    | 'displacementDividend'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'outcomeStatus'
-    | 'recordId'
-    | 'telemetrySummary'
-    | 'totalDistanceMeters'
+    | 'missionOutcome'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingJob: $SingleLinkAccessor<DeliveryJob>;
+    readonly concludingJob: $SingleLinkAccessor<DeliveryJob>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CharterGatePassed'
+     */
+    readonly charterGatePassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +64,21 @@ export namespace MissionCompleteRecord {
     /**
      *   property status: active
      *
+     *   display name: 'DisplacementDividend'
+     */
+    readonly displacementDividend: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +94,21 @@ export namespace MissionCompleteRecord {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'MissionOutcome'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly missionOutcome: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutcomeStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcomeStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'TelemetrySummary'
-     */
-    readonly telemetrySummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TotalDistanceMeters'
-     */
-    readonly totalDistanceMeters: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface MissionCompleteRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'MissionCompleteRecord';
-  primaryKeyApiName: 'recordId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: MissionCompleteRecord.ObjectSet;
     props: MissionCompleteRecord.Props;
     linksType: MissionCompleteRecord.Links;
     strictProps: MissionCompleteRecord.StrictProps;
-    requiredProps: 'recordId';
+    requiredProps: 'entityId';
     apiName: 'MissionCompleteRecord';
-    description: 'A terminal record documenting the completion of a delivery mission including outcome and telemetry summary.';
+    description: 'A terminal record for a completed delivery mission, capturing outcome, displacement dividend allocation, and charter gate passage.';
     displayName: 'Mission Complete Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,30 @@ export interface MissionCompleteRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingJob: $ObjectMetadata.Link<DeliveryJob, false>;
+      concludingJob: $ObjectMetadata.Link<DeliveryJob, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'recordId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CharterGatePassed'
+       */
+      charterGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +199,21 @@ export interface MissionCompleteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DisplacementDividend'
+       */
+      displacementDividend: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +229,21 @@ export interface MissionCompleteRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'MissionOutcome'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      missionOutcome: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutcomeStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      outcomeStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TelemetrySummary'
-       */
-      telemetrySummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TotalDistanceMeters'
-       */
-      totalDistanceMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface MissionCompleteRecord extends $ObjectTypeDefinition {
     };
     rid: 'ri.MissionCompleteRecord';
     status: 'ACTIVE';
-    titleProperty: 'recordId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const MissionCompleteRecord = {
   type: 'object',
   apiName: 'MissionCompleteRecord',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'recordId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.MissionCompleteRecord',

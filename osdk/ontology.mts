@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-todoke under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
+
+export const objFleetActor = defineObject({
+  apiName: "FleetActor",
+  displayName: "Fleet Actor",
+  pluralDisplayName: "Fleet Actors",
+  description: "An autonomous delivery actor registered in the todoke fleet, identified by a DID and operating under the no-gig governance model.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    actorDid: str(),
+    actorName: str(),
+    registrationTimestamp: ts(),
+    isOperational: bool(),
+    maxSpeedKph: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
 
 export const objDeliveryJob = defineObject({
   apiName: "DeliveryJob",
   displayName: "Delivery Job",
   pluralDisplayName: "Delivery Jobs",
-  description: "A parcel delivery request from curb origin to recipient door, carrying payload class and consent metadata.",
-  primaryKeyPropertyApiName: "jobId",
-  titlePropertyApiName: "jobId",
+  description: "A parcel delivery assignment from the curb to the recipient's door, governed by the no-gig fulfilment charter.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    jobId: str(),
-    payloadClass: str(),
-    curbOrigin: str(),
-    doorDestination: str(),
-    recipientConsent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    jobStatus: str(),
+    originAddress: str(),
+    destinationAddress: str(),
+    parcelWeightKg: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,22 +181,24 @@ export const objLastMileRoute = defineObject({
   apiName: "LastMileRoute",
   displayName: "Last-Mile Route",
   pluralDisplayName: "Last-Mile Routes",
-  description: "A sequenced route plan for a single delivery job covering curb-to-door traversal.",
-  primaryKeyPropertyApiName: "routeId",
-  titlePropertyApiName: "routeId",
+  description: "A sequenced route plan for a delivery job covering the final one-mile leg from curb to door.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    routeId: str(),
-    sequenceOrder: int(),
-    estimatedDurationMinutes: dbl(),
-    waypointCount: int(),
-    isActive: bool(),
-    jobId: str(),
-    actorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    entityId: str(),
+    routeStatus: str(),
+    stopCount: int(),
+    estimatedDurationMin: int(),
+    sequencedAt: ts(),
+    isEgressPermitted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,21 +208,23 @@ export const objHandoffProof = defineObject({
   apiName: "HandoffProof",
   displayName: "Handoff Proof",
   pluralDisplayName: "Handoff Proofs",
-  description: "A cryptographic proof record confirming successful parcel handoff at the door.",
-  primaryKeyPropertyApiName: "proofId",
-  titlePropertyApiName: "proofId",
+  description: "A cryptographic proof of successful parcel handoff at the recipient's door, recorded by the handoff_proof cell.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proofId: str(),
-    signatureHash: str(),
-    recipientVerified: bool(),
+    entityId: str(),
+    proofDigest: str(),
     proofTimestamp: ts(),
-    stateMachineState: str(),
-    routeId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    recipientSignatureHash: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +234,23 @@ export const objSafetyAlert = defineObject({
   apiName: "SafetyAlert",
   displayName: "Safety Alert",
   pluralDisplayName: "Safety Alerts",
-  description: "An alert raised during autonomous delivery operations requiring attention or intervention.",
-  primaryKeyPropertyApiName: "alertId",
-  titlePropertyApiName: "alertId",
+  description: "A safety event raised during autonomous delivery operations, triggering governance review and potential mission abort.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    alertId: str(),
-    severityLevel: str(),
+    entityId: str(),
+    alertSeverity: str(),
     alertMessage: str(),
-    isResolved: bool(),
     raisedAt: ts(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,74 +260,76 @@ export const objMissionCompleteRecord = defineObject({
   apiName: "MissionCompleteRecord",
   displayName: "Mission Complete Record",
   pluralDisplayName: "Mission Complete Records",
-  description: "A terminal record documenting the completion of a delivery mission including outcome and telemetry summary.",
-  primaryKeyPropertyApiName: "recordId",
-  titlePropertyApiName: "recordId",
+  description: "A terminal record for a completed delivery mission, capturing outcome, displacement dividend allocation, and charter gate passage.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    recordId: str(),
-    outcomeStatus: str(),
-    totalDistanceMeters: dbl(),
+    entityId: str(),
+    missionOutcome: str(),
     completedAt: ts(),
-    telemetrySummary: str(),
-    jobId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    displacementDividend: dbl(),
+    charterGatePassed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objFleetActor = defineObject({
-  apiName: "FleetActor",
-  displayName: "Fleet Actor",
-  pluralDisplayName: "Fleet Actors",
-  description: "An autonomous delivery actor registered in the fleet for last-mile operations.",
-  primaryKeyPropertyApiName: "actorId",
-  titlePropertyApiName: "actorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    actorId: str(),
-    actorDid: str(),
-    maxSpeedKph: dbl(),
-    isOperational: bool(),
-    lastActiveAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkJobAssignedRoute = defineLink({
-  apiName: "jobAssignedRoute",
+export const linkAssignedToActor = defineLink({
+  apiName: "assignedToActor",
   one: {
     object: objDeliveryJob,
     metadata: {
-      apiName: "assignedRoutes",
-      displayName: "assignedRoutes",
-      pluralDisplayName: "assignedRoutes",
+      apiName: "assignedJobs",
+      displayName: "assignedJobs",
+      pluralDisplayName: "assignedJobs",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFleetActor,
+    metadata: {
+      apiName: "assignedJob",
+      displayName: "assignedJob",
+      pluralDisplayName: "assignedJob",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCoversRoute = defineLink({
+  apiName: "coversRoute",
+  one: {
+    object: objDeliveryJob,
+    metadata: {
+      apiName: "coveredRoutes",
+      displayName: "coveredRoutes",
+      pluralDisplayName: "coveredRoutes",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objLastMileRoute,
     metadata: {
-      apiName: "originatingJob",
-      displayName: "originatingJob",
-      pluralDisplayName: "originatingJob",
+      apiName: "coveringJob",
+      displayName: "coveringJob",
+      pluralDisplayName: "coveringJob",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkRouteProducedProof = defineLink({
-  apiName: "routeProducedProof",
+export const linkProducesHandoffProof = defineLink({
+  apiName: "producesHandoffProof",
   one: {
     object: objLastMileRoute,
     metadata: {
@@ -260,95 +342,137 @@ export const linkRouteProducedProof = defineLink({
   toMany: {
     object: objHandoffProof,
     metadata: {
-      apiName: "originatingRoute",
-      displayName: "originatingRoute",
-      pluralDisplayName: "originatingRoute",
+      apiName: "producingRoute",
+      displayName: "producingRoute",
+      pluralDisplayName: "producingRoute",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "routeId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkJobRaisedAlert = defineLink({
-  apiName: "jobRaisedAlert",
+export const linkTriggeredSafetyAlert = defineLink({
+  apiName: "triggeredSafetyAlert",
   one: {
-    object: objDeliveryJob,
+    object: objFleetActor,
     metadata: {
-      apiName: "raisedAlerts",
-      displayName: "raisedAlerts",
-      pluralDisplayName: "raisedAlerts",
+      apiName: "triggeredAlerts",
+      displayName: "triggeredAlerts",
+      pluralDisplayName: "triggeredAlerts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSafetyAlert,
     metadata: {
-      apiName: "originatingJob",
-      displayName: "originatingJob",
-      pluralDisplayName: "originatingJob",
+      apiName: "triggeringActor",
+      displayName: "triggeringActor",
+      pluralDisplayName: "triggeringActor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkJobCompletedRecord = defineLink({
-  apiName: "jobCompletedRecord",
+export const linkConcludesWithRecord = defineLink({
+  apiName: "concludesWithRecord",
   one: {
     object: objDeliveryJob,
     metadata: {
-      apiName: "completedRecords",
-      displayName: "completedRecords",
-      pluralDisplayName: "completedRecords",
+      apiName: "concludingRecords",
+      displayName: "concludingRecords",
+      pluralDisplayName: "concludingRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMissionCompleteRecord,
     metadata: {
-      apiName: "originatingJob",
-      displayName: "originatingJob",
-      pluralDisplayName: "originatingJob",
+      apiName: "concludingJob",
+      displayName: "concludingJob",
+      pluralDisplayName: "concludingJob",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "jobId",
+  manyForeignKeyProperty: "entityId",
 });
 
-export const linkActorOperatesRoute = defineLink({
-  apiName: "actorOperatesRoute",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "todokeLastMileDeliveryToRepositoryAnchor",
   one: {
-    object: objFleetActor,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "operatedRoutes",
-      displayName: "operatedRoutes",
-      pluralDisplayName: "operatedRoutes",
+      apiName: "todokeLastMileDeliveryGovernedRecords",
+      displayName: "todokeLastMileDeliveryGovernedRecords",
+      pluralDisplayName: "todokeLastMileDeliveryGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLastMileRoute,
+    object: objFleetActor,
     metadata: {
-      apiName: "operatingActor",
-      displayName: "operatingActor",
-      pluralDisplayName: "operatingActor",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "actorId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "todokeLastMileDeliveryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "todokeLastMileDeliveryDomainItems",
+      displayName: "todokeLastMileDeliveryDomainItems",
+      pluralDisplayName: "todokeLastMileDeliveryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objFleetActor,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterFleetActor = defineCreateObjectAction({
+  objectType: objFleetActor,
+  apiName: "register-fleet-actor",
+  displayName: "Register Fleet Actor",
+  description: "Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    actorDid: reqStr(),
+    actorName: reqStr(),
+    registrationTimestamp: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionCreateDeliveryJob = defineCreateObjectAction({
   objectType: objDeliveryJob,
   apiName: "create-delivery-job",
   displayName: "Create Delivery Job",
-  description: "Creates a new delivery job record with curb origin, door destination, and recipient consent.",
+  description: "Creates a new curb-to-door delivery job with origin, destination, and parcel specifications.",
   status: "active",
   parameterConfiguration: {
-    jobId: reqStr(),
-    payloadClass: reqStr(),
-    curbOrigin: reqStr(),
-    doorDestination: reqStr(),
+    entityId: reqStr(),
+    jobStatus: reqStr(),
+    originAddress: reqStr(),
+    destinationAddress: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,13 +485,13 @@ export const actionSequenceRoute = defineCreateObjectAction({
   objectType: objLastMileRoute,
   apiName: "sequence-route",
   displayName: "Sequence Route",
-  description: "Assigns a sequence order and activates a last-mile route for a delivery job.",
+  description: "Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.",
   status: "active",
   parameterConfiguration: {
-    routeId: reqStr(),
-    sequenceOrder: reqInt(),
-    estimatedDurationMinutes: reqDbl(),
-    waypointCount: reqInt(),
+    entityId: reqStr(),
+    routeStatus: reqStr(),
+    stopCount: reqInt(),
+    estimatedDurationMin: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -380,13 +504,13 @@ export const actionRecordHandoffProof = defineCreateObjectAction({
   objectType: objHandoffProof,
   apiName: "record-handoff-proof",
   displayName: "Record Handoff Proof",
-  description: "Records a cryptographic handoff proof confirming door delivery completion.",
+  description: "Records a cryptographic handoff proof at the recipient's door via the handoff_proof cell state machine.",
   status: "active",
   parameterConfiguration: {
-    proofId: reqStr(),
-    signatureHash: reqStr(),
-    recipientVerified: reqBool(),
+    entityId: reqStr(),
+    proofDigest: reqStr(),
     proofTimestamp: reqTs(),
+    recipientSignatureHash: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +523,13 @@ export const actionRaiseSafetyAlert = defineCreateObjectAction({
   objectType: objSafetyAlert,
   apiName: "raise-safety-alert",
   displayName: "Raise Safety Alert",
-  description: "Raises a safety alert during autonomous delivery operations.",
+  description: "Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.",
   status: "active",
   parameterConfiguration: {
-    alertId: reqStr(),
-    severityLevel: reqStr(),
+    entityId: reqStr(),
+    alertSeverity: reqStr(),
     alertMessage: reqStr(),
-    isResolved: reqBool(),
+    raisedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,32 +542,13 @@ export const actionCloseMissionRecord = defineCreateObjectAction({
   objectType: objMissionCompleteRecord,
   apiName: "close-mission-record",
   displayName: "Close Mission Record",
-  description: "Finalizes a mission complete record with outcome status and telemetry summary.",
+  description: "Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.",
   status: "active",
   parameterConfiguration: {
-    recordId: reqStr(),
-    outcomeStatus: reqStr(),
-    totalDistanceMeters: reqDbl(),
+    entityId: reqStr(),
+    missionOutcome: reqStr(),
     completedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterFleetActor = defineCreateObjectAction({
-  objectType: objFleetActor,
-  apiName: "register-fleet-actor",
-  displayName: "Register Fleet Actor",
-  description: "Registers a new autonomous delivery actor into the fleet with operational parameters.",
-  status: "active",
-  parameterConfiguration: {
-    actorId: reqStr(),
-    actorDid: reqStr(),
-    maxSpeedKph: reqDbl(),
-    isOperational: reqBool(),
+    displacementDividend: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
