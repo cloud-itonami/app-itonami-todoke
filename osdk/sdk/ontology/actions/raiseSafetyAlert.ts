@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace raiseSafetyAlert {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    alertId: {
-      displayName: 'AlertId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     alertMessage: {
       displayName: 'AlertMessage';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    alertSeverity: {
+      displayName: 'AlertSeverity';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +40,12 @@ export namespace raiseSafetyAlert {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -50,11 +62,11 @@ export namespace raiseSafetyAlert {
     isResolved: {
       displayName: 'IsResolved';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    jobId: {
-      displayName: 'JobId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -62,13 +74,13 @@ export namespace raiseSafetyAlert {
     raisedAt: {
       displayName: 'RaisedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    severityLevel: {
-      displayName: 'SeverityLevel';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,28 +98,32 @@ export namespace raiseSafetyAlert {
   };
 
   /**
-   * Raises a safety alert during autonomous delivery operations.
+   * Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.
    */
   export interface Params {
-    readonly alertId: ActionParam.PrimitiveType<'string'>;
-
     readonly alertMessage: ActionParam.PrimitiveType<'string'>;
+
+    readonly alertSeverity: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved: ActionParam.PrimitiveType<'boolean'>;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly raisedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly raisedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace raiseSafetyAlert {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Raises a safety alert during autonomous delivery operations.
+     * Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: raiseSafetyAlert.Params,
@@ -132,29 +148,31 @@ export namespace raiseSafetyAlert {
 }
 
 /**
- * Raises a safety alert during autonomous delivery operations.
+ * Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} alertId
  * @param {ActionParam.PrimitiveType<"string">} alertMessage
+ * @param {ActionParam.PrimitiveType<"string">} alertSeverity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isResolved
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [raisedAt]
- * @param {ActionParam.PrimitiveType<"string">} severityLevel
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} raisedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface raiseSafetyAlert extends ActionDefinition<raiseSafetyAlert.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'raiseSafetyAlert';
-    description: 'Raises a safety alert during autonomous delivery operations.';
+    description: 'Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.';
     displayName: 'Raise Safety Alert';
     modifiedEntities: {
       SafetyAlert: {

@@ -17,10 +17,16 @@ export namespace registerFleetActor {
       nullable: false;
       type: 'string';
     };
-    actorId: {
-      displayName: 'ActorId';
+    actorName: {
+      displayName: 'ActorName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +40,12 @@ export namespace registerFleetActor {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -50,20 +62,32 @@ export namespace registerFleetActor {
     isOperational: {
       displayName: 'IsOperational';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastActiveAt: {
-      displayName: 'LastActiveAt';
-      multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
     maxSpeedKph: {
       displayName: 'MaxSpeedKph';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registrationTimestamp: {
+      displayName: 'RegistrationTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,26 +104,34 @@ export namespace registerFleetActor {
   };
 
   /**
-   * Registers a new autonomous delivery actor into the fleet with operational parameters.
+   * Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.
    */
   export interface Params {
     readonly actorDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
+    readonly actorName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isOperational: ActionParam.PrimitiveType<'boolean'>;
+    readonly isOperational?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastActiveAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly maxSpeedKph?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly maxSpeedKph: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace registerFleetActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new autonomous delivery actor into the fleet with operational parameters.
+     * Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFleetActor.Params,
@@ -124,28 +156,32 @@ export namespace registerFleetActor {
 }
 
 /**
- * Registers a new autonomous delivery actor into the fleet with operational parameters.
+ * Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} actorDid
- * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} actorName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isOperational
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActiveAt]
- * @param {ActionParam.PrimitiveType<"double">} maxSpeedKph
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOperational]
+ * @param {ActionParam.PrimitiveType<"double">} [maxSpeedKph]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} registrationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFleetActor extends ActionDefinition<registerFleetActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFleetActor';
-    description: 'Registers a new autonomous delivery actor into the fleet with operational parameters.';
+    description: 'Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.';
     displayName: 'Register Fleet Actor';
     modifiedEntities: {
       FleetActor: {

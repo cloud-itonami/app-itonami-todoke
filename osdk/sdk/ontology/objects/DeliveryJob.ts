@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { FleetActor } from './FleetActor.js';
 import type { LastMileRoute } from './LastMileRoute.js';
-import type { SafetyAlert } from './SafetyAlert.js';
 import type { MissionCompleteRecord } from './MissionCompleteRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,25 +19,34 @@ import type {
 
 export namespace DeliveryJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'curbOrigin'
-    | 'doorDestination'
+    | 'destinationAddress'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'payloadClass'
-    | 'recipientConsent'
+    | 'jobStatus'
+    | 'ontologyVerificationState'
+    | 'originAddress'
+    | 'parcelWeightKg'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedRoutes: LastMileRoute.ObjectSet;
-    readonly completedRecords: MissionCompleteRecord.ObjectSet;
-    readonly raisedAlerts: SafetyAlert.ObjectSet;
+    readonly assignedJobs: FleetActor.ObjectSet;
+    readonly concludingRecords: MissionCompleteRecord.ObjectSet;
+    readonly coveredRoutes: LastMileRoute.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +56,21 @@ export namespace DeliveryJob {
     /**
      *   property status: active
      *
-     *   display name: 'CurbOrigin'
+     *   display name: 'DestinationAddress'
      */
-    readonly curbOrigin: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DoorDestination'
-     */
-    readonly doorDestination: $PropType['string'] | undefined;
+    readonly destinationAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,21 +86,33 @@ export namespace DeliveryJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'JobStatus'
      */
-    readonly jobId: $PropType['string'];
+    readonly jobStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadClass'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadClass: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientConsent'
+     *   display name: 'OriginAddress'
      */
-    readonly recipientConsent: $PropType['boolean'] | undefined;
+    readonly originAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParcelWeightKg'
+     */
+    readonly parcelWeightKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -125,16 +146,16 @@ export interface DeliveryJob extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'DeliveryJob';
-  primaryKeyApiName: 'jobId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: DeliveryJob.ObjectSet;
     props: DeliveryJob.Props;
     linksType: DeliveryJob.Links;
     strictProps: DeliveryJob.StrictProps;
-    requiredProps: 'jobId';
+    requiredProps: 'entityId';
     apiName: 'DeliveryJob';
-    description: 'A parcel delivery request from curb origin to recipient door, carrying payload class and consent metadata.';
+    description: "A parcel delivery assignment from the curb to the recipient's door, governed by the no-gig fulfilment charter.";
     displayName: 'Delivery Job';
     icon: {
       type: 'blueprint';
@@ -143,20 +164,26 @@ export interface DeliveryJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRoutes: $ObjectMetadata.Link<LastMileRoute, true>;
-      completedRecords: $ObjectMetadata.Link<MissionCompleteRecord, true>;
-      raisedAlerts: $ObjectMetadata.Link<SafetyAlert, true>;
+      assignedJobs: $ObjectMetadata.Link<FleetActor, true>;
+      concludingRecords: $ObjectMetadata.Link<MissionCompleteRecord, true>;
+      coveredRoutes: $ObjectMetadata.Link<LastMileRoute, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,21 +193,21 @@ export interface DeliveryJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CurbOrigin'
+       *   display name: 'DestinationAddress'
        */
-      curbOrigin: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DoorDestination'
-       */
-      doorDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      destinationAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,21 +223,33 @@ export interface DeliveryJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'JobStatus'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      jobStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadClass'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadClass: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientConsent'
+       *   display name: 'OriginAddress'
        */
-      recipientConsent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      originAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParcelWeightKg'
+       */
+      parcelWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -226,7 +265,7 @@ export interface DeliveryJob extends $ObjectTypeDefinition {
     };
     rid: 'ri.DeliveryJob';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -236,7 +275,7 @@ export const DeliveryJob = {
   type: 'object',
   apiName: 'DeliveryJob',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.DeliveryJob',

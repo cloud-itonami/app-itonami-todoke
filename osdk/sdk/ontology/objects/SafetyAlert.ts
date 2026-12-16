@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeliveryJob } from './DeliveryJob.js';
+import type { FleetActor } from './FleetActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,44 @@ import type {
 
 export namespace SafetyAlert {
   export type PropertyKeys =
-    | 'alertId'
     | 'alertMessage'
+    | 'alertSeverity'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
-    | 'jobId'
+    | 'ontologyVerificationState'
     | 'raisedAt'
-    | 'severityLevel'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly originatingJob: $SingleLinkAccessor<DeliveryJob>;
+    readonly triggeringActor: $SingleLinkAccessor<FleetActor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AlertId'
-     */
-    readonly alertId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'AlertMessage'
      */
     readonly alertMessage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AlertSeverity'
+     */
+    readonly alertSeverity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,6 +67,12 @@ export namespace SafetyAlert {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,9 +94,9 @@ export namespace SafetyAlert {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace SafetyAlert {
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severityLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +142,16 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SafetyAlert';
-  primaryKeyApiName: 'alertId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SafetyAlert.ObjectSet;
     props: SafetyAlert.Props;
     linksType: SafetyAlert.Links;
     strictProps: SafetyAlert.StrictProps;
-    requiredProps: 'alertId';
+    requiredProps: 'entityId';
     apiName: 'SafetyAlert';
-    description: 'An alert raised during autonomous delivery operations requiring attention or intervention.';
+    description: 'A safety event raised during autonomous delivery operations, triggering governance review and potential mission abort.';
     displayName: 'Safety Alert';
     icon: {
       type: 'blueprint';
@@ -146,30 +160,36 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      originatingJob: $ObjectMetadata.Link<DeliveryJob, false>;
+      triggeringActor: $ObjectMetadata.Link<FleetActor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'alertId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'AlertId'
-       */
-      alertId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'AlertMessage'
        */
       alertMessage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AlertSeverity'
+       */
+      alertSeverity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,6 +202,12 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +229,9 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +241,9 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +259,7 @@ export interface SafetyAlert extends $ObjectTypeDefinition {
     };
     rid: 'ri.SafetyAlert';
     status: 'ACTIVE';
-    titleProperty: 'alertId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +269,7 @@ export const SafetyAlert = {
   type: 'object',
   apiName: 'SafetyAlert',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'alertId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SafetyAlert',

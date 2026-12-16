@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace closeMissionRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    charterGatePassed: {
+      displayName: 'CharterGatePassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -23,11 +35,23 @@ export namespace closeMissionRecord {
       nullable: false;
       type: 'timestamp';
     };
+    displacementDividend: {
+      displayName: 'DisplacementDividend';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,35 +65,23 @@ export namespace closeMissionRecord {
       nullable: false;
       type: 'string';
     };
-    jobId: {
-      displayName: 'JobId';
+    missionOutcome: {
+      displayName: 'MissionOutcome';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    outcomeStatus: {
-      displayName: 'OutcomeStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    recordId: {
-      displayName: 'RecordId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    telemetrySummary: {
-      displayName: 'TelemetrySummary';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
-    };
-    totalDistanceMeters: {
-      displayName: 'TotalDistanceMeters';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,28 +98,32 @@ export namespace closeMissionRecord {
   };
 
   /**
-   * Finalizes a mission complete record with outcome status and telemetry summary.
+   * Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly charterGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly completedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly displacementDividend: ActionParam.PrimitiveType<'double'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly missionOutcome: ActionParam.PrimitiveType<'string'>;
 
-    readonly outcomeStatus: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordId: ActionParam.PrimitiveType<'string'>;
-
-    readonly telemetrySummary?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly totalDistanceMeters: ActionParam.PrimitiveType<'double'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace closeMissionRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Finalizes a mission complete record with outcome status and telemetry summary.
+     * Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: closeMissionRecord.Params,
@@ -132,29 +148,31 @@ export namespace closeMissionRecord {
 }
 
 /**
- * Finalizes a mission complete record with outcome status and telemetry summary.
+ * Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [charterGatePassed]
  * @param {ActionParam.PrimitiveType<"timestamp">} completedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} displacementDividend
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [jobId]
- * @param {ActionParam.PrimitiveType<"string">} outcomeStatus
- * @param {ActionParam.PrimitiveType<"string">} recordId
- * @param {ActionParam.PrimitiveType<"string">} [telemetrySummary]
- * @param {ActionParam.PrimitiveType<"double">} totalDistanceMeters
+ * @param {ActionParam.PrimitiveType<"string">} missionOutcome
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface closeMissionRecord extends ActionDefinition<closeMissionRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'closeMissionRecord';
-    description: 'Finalizes a mission complete record with outcome status and telemetry summary.';
+    description: 'Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.';
     displayName: 'Close Mission Record';
     modifiedEntities: {
       MissionCompleteRecord: {

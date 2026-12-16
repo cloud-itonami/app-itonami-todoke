@@ -2,7 +2,7 @@
   "actionTypes": {
     "close-mission-record": {
       "apiName": "close-mission-record",
-      "description": "Finalizes a mission complete record with outcome status and telemetry summary.",
+      "description": "Finalizes a completed delivery mission, computing displacement dividend and verifying charter gate passage.",
       "displayName": "Close Mission Record",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "charterGatePassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "CharterGatePassed",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,12 +47,30 @@
           "required": true,
           "typeClasses": []
         },
+        "displacementDividend": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DisplacementDividend",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -100,49 +136,31 @@
             }
           }
         },
-        "jobId": {
+        "missionOutcome": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "MissionOutcome",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "outcomeStatus": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OutcomeStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RecordId",
-          "required": true,
-          "typeClasses": []
-        },
-        "telemetrySummary": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TelemetrySummary",
+          "displayName": "RepositoryAnchorId",
           "required": false,
-          "typeClasses": []
-        },
-        "totalDistanceMeters": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "TotalDistanceMeters",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "create-delivery-job": {
       "apiName": "create-delivery-job",
-      "description": "Creates a new delivery job record with curb origin, door destination, and recipient consent.",
+      "description": "Creates a new curb-to-door delivery job with origin, destination, and parcel specifications.",
       "displayName": "Create Delivery Job",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -187,21 +214,12 @@
           "required": true,
           "typeClasses": []
         },
-        "curbOrigin": {
+        "destinationAddress": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurbOrigin",
-          "required": true,
-          "typeClasses": []
-        },
-        "doorDestination": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DoorDestination",
+          "displayName": "DestinationAddress",
           "required": true,
           "typeClasses": []
         },
@@ -211,6 +229,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -276,30 +303,48 @@
             }
           }
         },
-        "jobId": {
+        "jobStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "JobStatus",
           "required": true,
           "typeClasses": []
         },
-        "payloadClass": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PayloadClass",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "originAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OriginAddress",
           "required": true,
           "typeClasses": []
         },
-        "recipientConsent": {
+        "parcelWeightKg": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "RecipientConsent",
+          "displayName": "ParcelWeightKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +372,7 @@
     },
     "raise-safety-alert": {
       "apiName": "raise-safety-alert",
-      "description": "Raises a safety alert during autonomous delivery operations.",
+      "description": "Raises a safety alert during active delivery operations, triggering governance review and potential mission abort.",
       "displayName": "Raise Safety Alert",
       "operations": [
         {
@@ -336,15 +381,6 @@
         }
       ],
       "parameters": {
-        "alertId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AlertId",
-          "required": true,
-          "typeClasses": []
-        },
         "alertMessage": {
           "dataType": {
             "type": "string"
@@ -352,6 +388,24 @@
           "description": "",
           "displayName": "AlertMessage",
           "required": true,
+          "typeClasses": []
+        },
+        "alertSeverity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AlertSeverity",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -369,6 +423,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -440,15 +503,15 @@
           },
           "description": "",
           "displayName": "IsResolved",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "jobId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -458,16 +521,16 @@
           },
           "description": "",
           "displayName": "RaisedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "severityLevel": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SeverityLevel",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +557,7 @@
     },
     "record-handoff-proof": {
       "apiName": "record-handoff-proof",
-      "description": "Records a cryptographic handoff proof confirming door delivery completion.",
+      "description": "Records a cryptographic handoff proof at the recipient's door via the handoff_proof cell state machine.",
       "displayName": "Record Handoff Proof",
       "operations": [
         {
@@ -503,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -518,6 +590,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -583,12 +664,30 @@
             }
           }
         },
-        "proofId": {
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProofId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proofDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProofDigest",
           "required": true,
           "typeClasses": []
         },
@@ -601,39 +700,21 @@
           "required": true,
           "typeClasses": []
         },
-        "recipientVerified": {
+        "recipientSignatureHash": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecipientVerified",
+          "displayName": "RecipientSignatureHash",
           "required": true,
           "typeClasses": []
         },
-        "routeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
-          "required": false,
-          "typeClasses": []
-        },
-        "signatureHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SignatureHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "stateMachineState": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StateMachineState",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -661,7 +742,7 @@
     },
     "register-fleet-actor": {
       "apiName": "register-fleet-actor",
-      "description": "Registers a new autonomous delivery actor into the fleet with operational parameters.",
+      "description": "Registers a new autonomous delivery actor into the todoke fleet with DID binding and operational clearance.",
       "displayName": "Register Fleet Actor",
       "operations": [
         {
@@ -679,13 +760,22 @@
           "required": true,
           "typeClasses": []
         },
-        "actorId": {
+        "actorName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorId",
+          "displayName": "ActorName",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -703,6 +793,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -774,15 +873,6 @@
           },
           "description": "",
           "displayName": "IsOperational",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastActiveAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastActiveAt",
           "required": false,
           "typeClasses": []
         },
@@ -792,7 +882,34 @@
           },
           "description": "",
           "displayName": "MaxSpeedKph",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -819,7 +936,7 @@
     },
     "sequence-route": {
       "apiName": "sequence-route",
-      "description": "Assigns a sequence order and activates a last-mile route for a delivery job.",
+      "description": "Invokes the route_sequencing cell to compute and lock an optimal stop sequence for a delivery route.",
       "displayName": "Sequence Route",
       "operations": [
         {
@@ -828,12 +945,12 @@
         }
       ],
       "parameters": {
-        "actorId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActorId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -855,12 +972,21 @@
           "required": true,
           "typeClasses": []
         },
-        "estimatedDurationMinutes": {
+        "entityId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EstimatedDurationMinutes",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "estimatedDurationMin": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EstimatedDurationMin",
           "required": true,
           "typeClasses": []
         },
@@ -926,39 +1052,57 @@
             }
           }
         },
-        "isActive": {
+        "isEgressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEgressPermitted",
           "required": false,
           "typeClasses": []
         },
-        "jobId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JobId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "routeId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RouteId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "routeStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RouteStatus",
           "required": true,
           "typeClasses": []
         },
-        "sequenceOrder": {
+        "sequencedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SequencedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "stopCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "SequenceOrder",
+          "displayName": "StopCount",
           "required": true,
           "typeClasses": []
         },
@@ -979,15 +1123,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "waypointCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WaypointCount",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.sequence-route",
@@ -996,117 +1131,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-todoke under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DeliveryJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,26 +1242,26 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedRoutes",
+          "apiName": "assignedJobs",
           "cardinality": "MANY",
-          "displayName": "assignedRoutes",
-          "linkTypeRid": "ri.DeliveryJob.job-assigned-route.LastMileRoute",
+          "displayName": "assignedJobs",
+          "linkTypeRid": "ri.DeliveryJob.assigned-to-actor.FleetActor",
+          "objectTypeApiName": "FleetActor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredRoutes",
+          "cardinality": "MANY",
+          "displayName": "coveredRoutes",
+          "linkTypeRid": "ri.DeliveryJob.covers-route.LastMileRoute",
           "objectTypeApiName": "LastMileRoute",
           "status": "ACTIVE"
         },
         {
-          "apiName": "raisedAlerts",
+          "apiName": "concludingRecords",
           "cardinality": "MANY",
-          "displayName": "raisedAlerts",
-          "linkTypeRid": "ri.DeliveryJob.job-raised-alert.SafetyAlert",
-          "objectTypeApiName": "SafetyAlert",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "completedRecords",
-          "cardinality": "MANY",
-          "displayName": "completedRecords",
-          "linkTypeRid": "ri.DeliveryJob.job-completed-record.MissionCompleteRecord",
+          "displayName": "concludingRecords",
+          "linkTypeRid": "ri.DeliveryJob.concludes-with-record.MissionCompleteRecord",
           "objectTypeApiName": "MissionCompleteRecord",
           "status": "ACTIVE"
         }
@@ -1143,7 +1270,7 @@
         "aliases": [],
         "apiName": "DeliveryJob",
         "datasources": [],
-        "description": "A parcel delivery request from curb origin to recipient door, carrying payload class and consent metadata.",
+        "description": "A parcel delivery assignment from the curb to the recipient's door, governed by the no-gig fulfilment charter.",
         "displayName": "Delivery Job",
         "icon": {
           "color": "#2D72D2",
@@ -1151,8 +1278,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "jobId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DeliveryJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1165,24 +1304,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "curbOrigin": {
+          "destinationAddress": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurbOrigin",
-            "rid": "ri.DeliveryJob.curbOrigin",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "doorDestination": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DoorDestination",
-            "rid": "ri.DeliveryJob.doorDestination",
+            "displayName": "DestinationAddress",
+            "rid": "ri.DeliveryJob.destinationAddress",
             "status": {
               "type": "active"
             },
@@ -1195,6 +1322,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DeliveryJob.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.DeliveryJob.entityId",
             "status": {
               "type": "active"
             },
@@ -1225,36 +1364,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "jobStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.DeliveryJob.jobId",
+            "displayName": "JobStatus",
+            "rid": "ri.DeliveryJob.jobStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadClass": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadClass",
-            "rid": "ri.DeliveryJob.payloadClass",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DeliveryJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientConsent": {
+          "originAddress": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RecipientConsent",
-            "rid": "ri.DeliveryJob.recipientConsent",
+            "displayName": "OriginAddress",
+            "rid": "ri.DeliveryJob.originAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "parcelWeightKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ParcelWeightKg",
+            "rid": "ri.DeliveryJob.parcelWeightKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DeliveryJob.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1288,14 +1451,14 @@
         },
         "rid": "ri.DeliveryJob",
         "status": "ACTIVE",
-        "titleProperty": "jobId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "FleetActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1304,11 +1467,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "operatedRoutes",
+          "apiName": "assignedJob",
+          "cardinality": "ONE",
+          "displayName": "assignedJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DeliveryJob.assigned-to-actor.FleetActor",
+          "objectTypeApiName": "DeliveryJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "triggeredAlerts",
           "cardinality": "MANY",
-          "displayName": "operatedRoutes",
-          "linkTypeRid": "ri.FleetActor.actor-operates-route.LastMileRoute",
-          "objectTypeApiName": "LastMileRoute",
+          "displayName": "triggeredAlerts",
+          "linkTypeRid": "ri.FleetActor.triggered-safety-alert.SafetyAlert",
+          "objectTypeApiName": "SafetyAlert",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.todoke-last-mile-delivery-to-repository-anchor.FleetActor",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.todoke-last-mile-delivery-to-canonical-parent.FleetActor",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1316,7 +1506,7 @@
         "aliases": [],
         "apiName": "FleetActor",
         "datasources": [],
-        "description": "An autonomous delivery actor registered in the fleet for last-mile operations.",
+        "description": "An autonomous delivery actor registered in the todoke fleet, identified by a DID and operating under the no-gig governance model.",
         "displayName": "Fleet Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1324,7 +1514,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "actorId",
+        "primaryKey": "entityId",
         "properties": {
           "actorDid": {
             "dataType": {
@@ -1338,12 +1528,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "actorId": {
+          "actorName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.FleetActor.actorId",
+            "displayName": "ActorName",
+            "rid": "ri.FleetActor.actorName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FleetActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1368,6 +1570,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.FleetActor.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.FleetActor.entityId",
             "status": {
               "type": "active"
             },
@@ -1410,24 +1624,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "LastActiveAt",
-            "rid": "ri.FleetActor.lastActiveAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "maxSpeedKph": {
             "dataType": {
               "type": "double"
             },
             "displayName": "MaxSpeedKph",
             "rid": "ri.FleetActor.maxSpeedKph",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FleetActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.FleetActor.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FleetActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1461,14 +1699,14 @@
         },
         "rid": "ri.FleetActor",
         "status": "ACTIVE",
-        "titleProperty": "actorId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "HandoffProof": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1477,11 +1715,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingRoute",
+          "apiName": "producingRoute",
           "cardinality": "ONE",
-          "displayName": "originatingRoute",
-          "foreignKeyPropertyApiName": "routeId",
-          "linkTypeRid": "ri.LastMileRoute.route-produced-proof.HandoffProof",
+          "displayName": "producingRoute",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LastMileRoute.produces-handoff-proof.HandoffProof",
           "objectTypeApiName": "LastMileRoute",
           "status": "ACTIVE"
         }
@@ -1490,7 +1728,7 @@
         "aliases": [],
         "apiName": "HandoffProof",
         "datasources": [],
-        "description": "A cryptographic proof record confirming successful parcel handoff at the door.",
+        "description": "A cryptographic proof of successful parcel handoff at the recipient's door, recorded by the handoff_proof cell.",
         "displayName": "Handoff Proof",
         "icon": {
           "color": "#2D72D2",
@@ -1498,8 +1736,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "proofId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HandoffProof.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1518,6 +1768,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HandoffProof.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.HandoffProof.entityId",
             "status": {
               "type": "active"
             },
@@ -1548,12 +1810,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proofId": {
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.HandoffProof.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProofId",
-            "rid": "ri.HandoffProof.proofId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HandoffProof.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proofDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProofDigest",
+            "rid": "ri.HandoffProof.proofDigest",
             "status": {
               "type": "active"
             },
@@ -1572,48 +1858,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientVerified": {
+          "recipientSignatureHash": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RecipientVerified",
-            "rid": "ri.HandoffProof.recipientVerified",
+            "displayName": "RecipientSignatureHash",
+            "rid": "ri.HandoffProof.recipientSignatureHash",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.HandoffProof.routeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "signatureHash": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SignatureHash",
-            "rid": "ri.HandoffProof.signatureHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "stateMachineState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "StateMachineState",
-            "rid": "ri.HandoffProof.stateMachineState",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HandoffProof.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1647,14 +1909,14 @@
         },
         "rid": "ri.HandoffProof",
         "status": "ACTIVE",
-        "titleProperty": "proofId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "LastMileRoute": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1663,11 +1925,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingJob",
+          "apiName": "coveringJob",
           "cardinality": "ONE",
-          "displayName": "originatingJob",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.DeliveryJob.job-assigned-route.LastMileRoute",
+          "displayName": "coveringJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DeliveryJob.covers-route.LastMileRoute",
           "objectTypeApiName": "DeliveryJob",
           "status": "ACTIVE"
         },
@@ -1675,17 +1937,8 @@
           "apiName": "producedProofs",
           "cardinality": "MANY",
           "displayName": "producedProofs",
-          "linkTypeRid": "ri.LastMileRoute.route-produced-proof.HandoffProof",
+          "linkTypeRid": "ri.LastMileRoute.produces-handoff-proof.HandoffProof",
           "objectTypeApiName": "HandoffProof",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "operatingActor",
-          "cardinality": "ONE",
-          "displayName": "operatingActor",
-          "foreignKeyPropertyApiName": "actorId",
-          "linkTypeRid": "ri.FleetActor.actor-operates-route.LastMileRoute",
-          "objectTypeApiName": "FleetActor",
           "status": "ACTIVE"
         }
       ],
@@ -1693,7 +1946,7 @@
         "aliases": [],
         "apiName": "LastMileRoute",
         "datasources": [],
-        "description": "A sequenced route plan for a single delivery job covering curb-to-door traversal.",
+        "description": "A sequenced route plan for a delivery job covering the final one-mile leg from curb to door.",
         "displayName": "Last-Mile Route",
         "icon": {
           "color": "#2D72D2",
@@ -1701,14 +1954,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "routeId",
+        "primaryKey": "entityId",
         "properties": {
-          "actorId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActorId",
-            "rid": "ri.LastMileRoute.actorId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LastMileRoute.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1739,12 +1992,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDurationMinutes": {
+          "entityId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EstimatedDurationMinutes",
-            "rid": "ri.LastMileRoute.estimatedDurationMinutes",
+            "displayName": "EntityId",
+            "rid": "ri.LastMileRoute.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "estimatedDurationMin": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EstimatedDurationMin",
+            "rid": "ri.LastMileRoute.estimatedDurationMin",
             "status": {
               "type": "active"
             },
@@ -1775,48 +2040,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEgressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.LastMileRoute.isActive",
+            "displayName": "IsEgressPermitted",
+            "rid": "ri.LastMileRoute.isEgressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.LastMileRoute.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LastMileRoute.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "routeId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RouteId",
-            "rid": "ri.LastMileRoute.routeId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LastMileRoute.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sequenceOrder": {
+          "routeStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RouteStatus",
+            "rid": "ri.LastMileRoute.routeStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sequencedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "SequencedAt",
+            "rid": "ri.LastMileRoute.sequencedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stopCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SequenceOrder",
-            "rid": "ri.LastMileRoute.sequenceOrder",
+            "displayName": "StopCount",
+            "rid": "ri.LastMileRoute.stopCount",
             "status": {
               "type": "active"
             },
@@ -1846,30 +2135,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "waypointCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WaypointCount",
-            "rid": "ri.LastMileRoute.waypointCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.LastMileRoute",
         "status": "ACTIVE",
-        "titleProperty": "routeId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "MissionCompleteRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1878,11 +2155,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingJob",
+          "apiName": "concludingJob",
           "cardinality": "ONE",
-          "displayName": "originatingJob",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.DeliveryJob.job-completed-record.MissionCompleteRecord",
+          "displayName": "concludingJob",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DeliveryJob.concludes-with-record.MissionCompleteRecord",
           "objectTypeApiName": "DeliveryJob",
           "status": "ACTIVE"
         }
@@ -1891,7 +2168,7 @@
         "aliases": [],
         "apiName": "MissionCompleteRecord",
         "datasources": [],
-        "description": "A terminal record documenting the completion of a delivery mission including outcome and telemetry summary.",
+        "description": "A terminal record for a completed delivery mission, capturing outcome, displacement dividend allocation, and charter gate passage.",
         "displayName": "Mission Complete Record",
         "icon": {
           "color": "#2D72D2",
@@ -1899,8 +2176,32 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "recordId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MissionCompleteRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "charterGatePassed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "CharterGatePassed",
+            "rid": "ri.MissionCompleteRecord.charterGatePassed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1925,12 +2226,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "displacementDividend": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DisplacementDividend",
+            "rid": "ri.MissionCompleteRecord.displacementDividend",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.MissionCompleteRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.MissionCompleteRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1961,60 +2286,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "missionOutcome": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.MissionCompleteRecord.jobId",
+            "displayName": "MissionOutcome",
+            "rid": "ri.MissionCompleteRecord.missionOutcome",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcomeStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OutcomeStatus",
-            "rid": "ri.MissionCompleteRecord.outcomeStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MissionCompleteRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordId",
-            "rid": "ri.MissionCompleteRecord.recordId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "telemetrySummary": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TelemetrySummary",
-            "rid": "ri.MissionCompleteRecord.telemetrySummary",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "totalDistanceMeters": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "TotalDistanceMeters",
-            "rid": "ri.MissionCompleteRecord.totalDistanceMeters",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MissionCompleteRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2048,14 +2349,14 @@
         },
         "rid": "ri.MissionCompleteRecord",
         "status": "ACTIVE",
-        "titleProperty": "recordId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SafetyAlert": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2064,12 +2365,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "originatingJob",
+          "apiName": "triggeringActor",
           "cardinality": "ONE",
-          "displayName": "originatingJob",
-          "foreignKeyPropertyApiName": "jobId",
-          "linkTypeRid": "ri.DeliveryJob.job-raised-alert.SafetyAlert",
-          "objectTypeApiName": "DeliveryJob",
+          "displayName": "triggeringActor",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FleetActor.triggered-safety-alert.SafetyAlert",
+          "objectTypeApiName": "FleetActor",
           "status": "ACTIVE"
         }
       ],
@@ -2077,7 +2378,7 @@
         "aliases": [],
         "apiName": "SafetyAlert",
         "datasources": [],
-        "description": "An alert raised during autonomous delivery operations requiring attention or intervention.",
+        "description": "A safety event raised during autonomous delivery operations, triggering governance review and potential mission abort.",
         "displayName": "Safety Alert",
         "icon": {
           "color": "#2D72D2",
@@ -2085,26 +2386,38 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "alertId",
+        "primaryKey": "entityId",
         "properties": {
-          "alertId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AlertId",
-            "rid": "ri.SafetyAlert.alertId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "alertMessage": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AlertMessage",
             "rid": "ri.SafetyAlert.alertMessage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "alertSeverity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AlertSeverity",
+            "rid": "ri.SafetyAlert.alertSeverity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyAlert.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2129,6 +2442,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SafetyAlert.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SafetyAlert.entityId",
             "status": {
               "type": "active"
             },
@@ -2171,12 +2496,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jobId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JobId",
-            "rid": "ri.SafetyAlert.jobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyAlert.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2195,12 +2520,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "severityLevel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SeverityLevel",
-            "rid": "ri.SafetyAlert.severityLevel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyAlert.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2234,57 +2559,179 @@
         },
         "rid": "ri.SafetyAlert",
         "status": "ACTIVE",
-        "titleProperty": "alertId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "todokeLastMileDeliveryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "todokeLastMileDeliveryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.todoke-last-mile-delivery-to-repository-anchor.FleetActor",
+          "objectTypeApiName": "FleetActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "todokeLastMileDeliveryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "todokeLastMileDeliveryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.todoke-last-mile-delivery-to-canonical-parent.FleetActor",
+          "objectTypeApiName": "FleetActor",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTodoke",
-    "description": "Ontology for the autonomous curb-to-door delivery actor covering delivery jobs, last-mile routes, handoff proofs, safety alerts, and mission completion records.",
+    "description": "Ontology for the autonomous curb-to-door delivery tier covering fleet actors, delivery jobs, last-mile routes, handoff proofs, safety alerts, and mission completion records.",
     "displayName": "Todoke Last-Mile Delivery Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-todoke-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
